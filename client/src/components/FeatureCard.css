@@ -1,0 +1,22 @@
+.feature-card {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: 28px 24px;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+
+.feature-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; opacity: 0; transition: opacity 0.25s;
+}
+
+.feature-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); box-shadow: var(--shadow-card); }
+.feature-card:hover::before { opacity: 1; }
+
+.feature-card--blue::before { background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); }
+.feature-card--purple::before { background: linear-gradient(90deg, var(--accent-purple), #c084fc); }
+.feature-card--cyan::before { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+.feature-card--green::before { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+
+.feature-icon { font-size: 32px; margin-bottom: 16px; display: block; line-height: 1; }
+.feature-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+.feature-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
